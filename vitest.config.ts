@@ -1,12 +1,13 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-import path from 'path';
+
+// No Node imports here on purpose: the same file must type-check on a clean
+// hosting build where Node type declarations may not be installed.
+const srcDir = new URL('./src', import.meta.url).pathname;
 
 export default defineConfig({
   plugins: [react()],
-  // process.cwd() (not __dirname): vitest always runs from the project root,
-  // and __dirname does not exist in an ESM config ("type": "module").
-  resolve: { alias: { '@': path.resolve(process.cwd(), './src') } },
+  resolve: { alias: { '@': srcDir } },
   test: {
     environment: 'jsdom',
     globals: true,
