@@ -6,6 +6,8 @@ actually produced.
 
 Designed and developed by **Ghaznain Ahmad**.
 
+Live site: **https://xer0bytecpuscheduling.netlify.app/**
+
 ## What it does
 
 - Add, edit and clear processes (arrival time, burst time, priority, queue level)
@@ -47,30 +49,50 @@ The production build is written to `dist`.
 npm test
 ```
 
-## Deploy to GitHub
+## Publish this folder to GitHub
 
-1. Create an empty repository on GitHub (no README, no licence).
-2. In this folder run:
+Repository name to use: **xer0bytecpuscheduling**
+
+1. On GitHub choose **New repository**.
+2. Name it exactly `xer0bytecpuscheduling`, keep it public, and do **not** add a
+   README, a licence or a gitignore (this folder already has them).
+3. If you have the GitHub command line tool installed, run:
 
    ```
    git init
    git add .
    git commit -m "Xer0byte: CPU scheduling and performance simulator"
    git branch -M main
-   git remote add origin <your-repository-url>
+   git remote add origin https://github.com/<your-username>/xer0bytecpuscheduling.git
    git push -u origin main
    ```
 
-`node_modules`, the build output and any local environment files are excluded,
-so the repository stays small and clean.
+   Without the command line tool, use **Add file > Upload files** on the empty
+   repository page and drag in everything **except** the `node_modules`,
+   `dist` and `.git` folders.
+
+`node_modules`, the build output and any local environment files are excluded by
+`.gitignore`, so the repository stays small and clean.
+
+Once it is pushed, the repository address is:
+
+```
+https://github.com/<your-username>/xer0bytecpuscheduling
+```
+
+and the site it publishes is:
+
+```
+https://xer0bytecpuscheduling.netlify.app/
+```
 
 ## Deploy to Netlify
 
-The repository already contains everything Netlify needs:
+This folder already contains everything Netlify needs.
 
 | File | Purpose |
 | --- | --- |
-| `netlify.toml` | Build command `npm run build`, publish directory `dist`, Node 20, single-page-app redirect, cache headers for hashed assets |
+| `netlify.toml` | Build command `npm run build`, publish directory `dist`, Node 20, single-page-app redirect, security headers, cache rules |
 | `public/_redirects` | Fallback so deep links such as `/processes` or `/gantt` open the right screen after a refresh |
 | `.nvmrc` | Pins the Node version |
 | `.gitignore` | Keeps dependencies and build output out of version control |
@@ -79,7 +101,8 @@ Steps:
 
 1. In Netlify choose **Add new site**, then **Import an existing project**.
 2. Connect the GitHub repository created above.
-3. Build command: `npm run build`. Publish directory: `dist`.
+3. Confirm build command `npm run build` and publish directory `dist`.
 4. Deploy.
 
-Any future push to `main` on GitHub publishes a new version automatically.
+The site keeps the address `https://xer0bytecpuscheduling.netlify.app/`, and any
+future push to `main` on GitHub publishes a new version automatically.

@@ -1,9 +1,15 @@
+# Xer0byte - CPU scheduling and performance simulator
+# Live site: https://xer0bytecpuscheduling.netlify.app/
+# Source: https://github.com/GhaznainAhmad/xer0bytecpuscheduling
+# Designed and developed by Ghaznain Ahmad.
+
 [build]
   command = "npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20"
+  NPM_FLAGS = "--no-audit --no-fund"
 
 # Every page address is handled by the app itself, so refreshing or sharing a
 # deep link (for example /processes or /gantt) opens the right screen instead
@@ -12,6 +18,20 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The HTML shell must always be revalidated so a new deploy is picked up
+# straight away instead of serving a cached older version.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/assets/*"

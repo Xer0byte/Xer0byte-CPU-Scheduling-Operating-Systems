@@ -92,8 +92,8 @@ export default function Splash({ onDone }: SplashProps) {
         <img
           src={LOGO_SRC}
           alt={`${SOFTWARE_NAME} logo`}
-          className="xer0-splash-logo h-28 w-28 rounded-xl border border-border object-cover shadow-sm sm:h-36 sm:w-36"
-          style={{ background: "#000000", animationDelay: "40ms" }}
+          className="xer0-splash-logo h-28 w-28 rounded-xl border border-border bg-card object-contain p-2 shadow-sm sm:h-36 sm:w-36 sm:p-3"
+          style={{ animationDelay: "40ms" }}
         />
 
         <h1
