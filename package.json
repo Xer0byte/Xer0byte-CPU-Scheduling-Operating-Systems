@@ -1,8 +1,14 @@
 {
-  "name": "ecomgear-base-template",
+  "name": "xer0byte",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Xer0byte - CPU scheduling and performance simulator by Ghaznain Ahmad",
+  "author": "Ghaznain Ahmad",
+  "license": "UNLICENSED",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
