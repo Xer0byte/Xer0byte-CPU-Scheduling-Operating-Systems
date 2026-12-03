@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+/* The look of this site: colours and fonts chosen in declare_design. Loaded after index.css, so these values win. */
+:root {
+  --background: 45 20% 97%;
+  --foreground: 220 18% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 18% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 18% 12%;
+  --primary: 12 72% 45%;
+  --primary-foreground: 40 30% 98%;
+  --secondary: 40 16% 93%;
+  --secondary-foreground: 220 18% 18%;
+  --muted: 40 14% 92%;
+  --muted-foreground: 220 8% 42%;
+  --accent: 40 16% 93%;
+  --accent-foreground: 220 18% 18%;
+  --border: 40 10% 86%;
+  --input: 40 10% 86%;
+  --ring: 12 72% 45%;
+  --radius: 0.625rem;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+
+.dark {
+  --background: 220 16% 9%;
+  --foreground: 40 20% 95%;
+  --card: 220 14% 13%;
+  --card-foreground: 40 20% 95%;
+  --popover: 220 14% 13%;
+  --popover-foreground: 40 20% 95%;
+  --primary: 12 78% 56%;
+  --primary-foreground: 220 16% 9%;
+  --secondary: 220 12% 18%;
+  --secondary-foreground: 40 20% 95%;
+  --muted: 220 12% 17%;
+  --muted-foreground: 40 8% 68%;
+  --accent: 220 12% 18%;
+  --accent-foreground: 40 20% 95%;
+  --border: 220 10% 24%;
+  --input: 220 10% 24%;
+  --ring: 12 78% 56%;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+input, select, textarea, button { font-family: inherit; }
+table { font-variant-numeric: tabular-nums; }
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes xer0-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes xer0-splash-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.94;
+  }
+}
+
+@keyframes xer0-splash-logo {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes xer0-splash-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xer0-page-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes xer0-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes xer0-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes xer0-pressable {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.xer0-splash-logo {
+  animation: xer0-splash-logo 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.xer0-splash-rise {
+  animation: xer0-splash-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.xer0-page-in {
+  animation: xer0-page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.xer0-fade-in {
+  animation: xer0-fade-in 220ms ease-out both;
+}
+.xer0-drawer-in {
+  animation: xer0-drawer-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.xer0-press:active {
+  animation: xer0-pressable 180ms ease-out;
+}
+
+/* soft lift on interactive cards and rows */
+.xer0-lift {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease-out,
+    border-color 180ms ease-out;
+}
+@media (hover: hover) {
+  .xer0-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px -14px hsl(var(--foreground) / 0.5);
+  }
+}
+
+/* nav item: mark slides in when active */
+.xer0-nav-mark {
+  transform: scaleY(0.3);
+  opacity: 0;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out;
+}
+.xer0-nav-item[aria-current="page"] .xer0-nav-mark {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
