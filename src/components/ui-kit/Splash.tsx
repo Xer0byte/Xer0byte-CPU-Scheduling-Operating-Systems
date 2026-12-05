@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { DEVELOPER_NAME, SOFTWARE_NAME } from "./BrandMark";
-
-const LOGO_SRC = `${import.meta.env.BASE_URL}assets/xer0byte-logo.png`;
+import Logo from "./Logo";
 
 const TICKS = [
   { at: 0, pct: 8, label: "Starting engine" },
@@ -89,11 +88,9 @@ export default function Splash({ onDone }: SplashProps) {
       }`}
     >
       <div className="flex w-full max-w-sm flex-col items-center text-center">
-        <img
-          src={LOGO_SRC}
+        <Logo
           alt={`${SOFTWARE_NAME} logo`}
-          className="xer0-splash-logo h-28 w-28 rounded-xl border border-border bg-card object-contain p-2 shadow-sm sm:h-36 sm:w-36 sm:p-3"
-          style={{ animationDelay: "40ms" }}
+          className="xer0-splash-logo h-28 w-28 rounded-xl p-2 shadow-sm sm:h-36 sm:w-36 sm:p-3"
         />
 
         <h1

@@ -1,10 +1,10 @@
+import Logo from "./Logo";
+
 interface BrandMarkProps {
   size?: "sm" | "md" | "lg";
   showCredit?: boolean;
   className?: string;
 }
-
-const LOGO_SRC = `${import.meta.env.BASE_URL}assets/xer0byte-logo.png`;
 
 const SIZES = {
   sm: { box: "h-8 w-8 rounded p-0.5", text: "text-sm", sub: "text-[10px]" },
@@ -20,10 +20,9 @@ export default function BrandMark({ size = "md", showCredit = false, className =
   const s = SIZES[size];
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <img
-        src={LOGO_SRC}
+      <Logo
         alt={`${SOFTWARE_NAME} logo`}
-        className={`shrink-0 border border-border bg-card object-contain ${s.box}`}
+        className={`shrink-0 ${s.box}`}
       />
       <span className="min-w-0">
         <span
